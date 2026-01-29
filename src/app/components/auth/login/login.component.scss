@@ -1,0 +1,350 @@
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  /* More neutral, professional background */
+  background: linear-gradient(180deg, #f3f5f7 0%, #ffffff 100%);
+  padding: 24px;
+}
+
+.login-card {
+  max-width: 480px;
+  width: 100%;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(16, 24, 40, 0.12);
+  overflow: hidden;
+  border: 1px solid rgba(16, 24, 40, 0.04);
+  position: relative;
+
+  /* subtle accent stripe at the top of the card */
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px; /* thinner as requested */
+    /* more turquoise-blue (less green) */
+    background: linear-gradient(90deg, #0fb6c5 0%, #0d8ed0 100%);
+  }
+
+  ::ng-deep .mat-mdc-card-content {
+    padding: 0 !important;
+  }
+}
+
+.login-header {
+  text-align: center;
+  padding: 28px 24px 14px !important;
+  background: transparent;
+  border-bottom: 1px solid rgba(16, 24, 40, 0.04);
+
+  .header-top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .title-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  h1 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #0fb6c5; /* more turquoise-blue, less green */
+    margin: 0 0 4px 0;
+    letter-spacing: -0.2px;
+  }
+
+  .subtitle {
+    font-size: 13px;
+    color: #64748b;
+    margin: 0;
+    max-width: 320px;
+    text-align: center;
+    line-height: 1.3;
+  }
+
+  .header-accent {
+    width: 56px;
+    height: 4px;
+    background: #0ea5a4;
+    margin: 12px auto 0 auto;
+    border-radius: 4px;
+    opacity: 0.95;
+  }
+}
+
+/* If header is simplified (no icon), tighten spacing */
+.login-header .title-wrap.simple {
+  padding-top: 6px;
+}
+.login-header .title-wrap.simple h1 {
+  margin-bottom: 6px;
+}
+.login-header .title-wrap.simple .subtitle {
+  max-width: 360px;
+}
+
+form {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form-field {
+  width: 100%;
+
+  /* Keep overrides minimal and RTL-friendly. Avoid cutting the outline or label. */
+  ::ng-deep {
+    .mat-mdc-form-field-infix {
+      min-height: 48px;
+      padding: 8px 12px !important; /* vertical + horizontal padding */
+      display: flex;
+      align-items: center;
+    }
+
+    /* Force a continuous outline around the whole control to avoid split boxes */
+    .mat-mdc-form-field-appearance-outline .mdc-notched-outline {
+      border: 1px solid rgba(15, 23, 36, 0.08) !important;
+      border-radius: 8px !important;
+      box-sizing: border-box !important;
+      background: transparent !important;
+    }
+
+    .mat-mdc-form-field-appearance-outline .mdc-notched-outline__leading,
+    .mat-mdc-form-field-appearance-outline .mdc-notched-outline__trailing,
+    .mat-mdc-form-field-appearance-outline .mdc-notched-outline__notch {
+      background: transparent !important;
+      box-shadow: none !important;
+      border: none !important; /* the parent .mdc-notched-outline paints the border */
+    }
+
+    /* Fill appearance: render a continuous filled box for each control (prevents split-outline look) */
+    .mat-mdc-form-field-appearance-fill .mdc-text-field {
+      background: #f8fafc !important; /* subtle neutral fill */
+      border-radius: 8px !important;
+      padding: 6px 10px !important;
+      border: 1px solid rgba(15, 23, 36, 0.06) !important;
+      box-sizing: border-box !important;
+    }
+
+    .mat-mdc-form-field-appearance-fill .mdc-text-field__input {
+      padding: 10px 0 !important;
+      background: transparent !important;
+    }
+
+    /* Hide any notched-outline pieces inside a fill appearance to avoid double borders */
+    .mat-mdc-form-field-appearance-fill .mdc-notched-outline,
+    .mat-mdc-form-field-appearance-fill .mdc-notched-outline__leading,
+    .mat-mdc-form-field-appearance-fill .mdc-notched-outline__trailing,
+    .mat-mdc-form-field-appearance-fill .mdc-notched-outline__notch {
+      display: none !important;
+    }
+
+    .mat-mdc-form-field-subscript-wrapper {
+      margin-top: 6px;
+    }
+
+    input {
+      font-size: 15px;
+      padding-inline-start: 12px; /* start padding adapts to RTL/LTR */
+      padding-inline-end: 12px;
+      text-align: right; /* keep Hebrew aligned to the right */
+      height: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+    }
+
+    /* icon placement uses logical property so it works in RTL */
+    .mat-icon {
+      font-size: 20px;
+      width: 20px;
+      height: 20px;
+      color: #9aa4b2;
+      margin-inline-start: 12px;
+    }
+
+    .mat-mdc-form-field-error {
+      font-size: 13px;
+      text-align: right;
+      color: #b91c1c;
+    }
+
+    .mdc-floating-label {
+      right: 12px !important;
+      left: auto !important;
+      color: rgba(15,23,36,0.6);
+    }
+
+    .mat-mdc-form-field-icon-suffix {
+      padding: 0 8px !important;
+    }
+
+    /* Don't force rounded corners on the outline pieces; let Material handle it */
+    .mdc-notched-outline__leading,
+    .mdc-notched-outline__trailing {
+      border-radius: 0 !important;
+    }
+
+    /* Focus state for outline and label */
+    .mat-mdc-form-field-appearance-outline.mdc-focused .mdc-notched-outline__notch {
+      border-color: #0ea5a4 !important; /* subtle teal accent */
+    }
+    .mat-mdc-form-field-appearance-outline.mdc-focused .mdc-floating-label {
+      color: #0f1724 !important;
+    }
+  }
+}
+
+.error-message {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff7f7;
+  color: #b91c1c;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  border: 1px solid #fee2e2;
+  direction: rtl;
+
+  mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+  }
+
+  span {
+    flex: 1;
+  }
+}
+
+.submit-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.submit-button {
+  width: 100%;
+  height: 48px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 8px;
+  text-transform: none;
+  letter-spacing: 0.2px;
+  box-shadow: none !important;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+
+  &:not(:disabled) {
+    background: linear-gradient(90deg, #0fb6c5 0%, #0d8ed0 100%) !important;
+    color: white !important;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(13,142,208,0.12) !important;
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+  }
+
+  &:disabled {
+    background: #f3f4f6 !important;
+    color: #9aa4b2 !important;
+    cursor: not-allowed;
+  }
+}
+
+.register-link a {
+  color: #0ea5a4;
+  font-weight: 600;
+}
+
+.register-link {
+  text-align: center;
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid #f0f0f0;
+  font-size: 14px;
+  color: #666;
+
+  a {
+    color: #2196f3;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s;
+    margin-right: 4px;
+
+    &:hover {
+      color: #1976d2;
+      text-decoration: underline;
+    }
+  }
+}
+
+mat-spinner {
+  ::ng-deep circle {
+    stroke: #2196f3 !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .login-container {
+    padding: 16px;
+  }
+
+  .login-card {
+    border-radius: 12px;
+    max-width: 100%;
+  }
+
+  .login-header {
+    padding: 32px 24px 24px !important;
+
+    h1 {
+      font-size: 24px;
+    }
+
+    .subtitle {
+      font-size: 13px;
+    }
+  }
+
+  form {
+    padding: 24px;
+    gap: 16px;
+  }
+
+  .form-field {
+    ::ng-deep {
+      .mat-mdc-form-field-infix {
+        min-height: 52px;
+      }
+    }
+  }
+
+  .submit-button {
+    height: 44px;
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 400px) {
+  .login-container {
+    padding: 12px;
+  }
+
+  form {
+    padding: 20px;
+  }
+}

@@ -1,0 +1,79 @@
+<div class="login-container">
+  <mat-card class="login-card">
+    <mat-card-header class="login-header">
+      <div class="title-wrap simple">
+        <h1>התחברות</h1>
+        <p class="subtitle">ברוכים השבים למערכת ניהול המשימות</p>
+      </div>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        
+  <mat-form-field appearance="fill" class="form-field">
+          <mat-label>אימייל</mat-label>
+          <input 
+            matInput 
+            type="email" 
+            formControlName="email" 
+            placeholder="your@email.com"
+            autocomplete="email"
+          />
+          <mat-icon matSuffix>email</mat-icon>
+          
+          @if (loginForm.get('email')?.hasError('required') && loginForm.get('email')?.touched) {
+            <mat-error>אימייל הוא שדה חובה</mat-error>
+          }
+          @if (loginForm.get('email')?.hasError('email') && loginForm.get('email')?.touched) {
+            <mat-error>אנא הזן אימייל תקין</mat-error>
+          }
+        </mat-form-field>
+
+  <mat-form-field appearance="fill" class="form-field">
+          <mat-label>סיסמה</mat-label>
+          <input 
+            matInput 
+            type="password" 
+            formControlName="password" 
+            placeholder="לפחות 6 תווים"
+            autocomplete="current-password"
+          />
+          <mat-icon matSuffix>lock</mat-icon>
+          
+          @if (loginForm.get('password')?.hasError('required') && loginForm.get('password')?.touched) {
+            <mat-error>סיסמה היא שדה חובה</mat-error>
+          }
+          @if (loginForm.get('password')?.hasError('minlength') && loginForm.get('password')?.touched) {
+            <mat-error>סיסמה חייבת להכיל לפחות 6 תווים</mat-error>
+          }
+        </mat-form-field>
+
+        @if (errorMessage()) {
+          <div class="error-message">
+            <mat-icon>error_outline</mat-icon>
+            <span>{{ errorMessage() }}</span>
+          </div>
+        }
+
+        <div class="submit-container">
+          @if (isLoading()) {
+            <mat-spinner diameter="32"></mat-spinner>
+          } @else {
+            <button 
+              mat-raised-button 
+              color="primary" 
+              type="submit" 
+              class="submit-button"
+              [disabled]="loginForm.invalid">
+              התחבר
+            </button>
+          }
+        </div>
+
+        <div class="register-link">
+          עדיין אין לך חשבון? <a routerLink="/register">הירשם עכשיו</a>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

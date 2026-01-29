@@ -1,0 +1,59 @@
+<h2 mat-dialog-title>צור משימה חדשה</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="taskForm">
+    
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>כותרת המשימה</mat-label>
+      <input matInput formControlName="title" placeholder="הכנס כותרת" />
+      
+      @if (taskForm.get('title')?.hasError('required') && taskForm.get('title')?.touched) {
+        <mat-error>כותרת היא שדה חובה</mat-error>
+      }
+      @if (taskForm.get('title')?.hasError('minlength') && taskForm.get('title')?.touched) {
+        <mat-error>כותרת חייבת להכיל לפחות 3 תווים</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>תיאור (אופציונלי)</mat-label>
+      <textarea matInput formControlName="description" rows="3" placeholder="הכנס תיאור"></textarea>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>עדיפות</mat-label>
+      <mat-select formControlName="priority">
+        @for (priority of priorities; track priority.value) {
+          <mat-option [value]="priority.value">{{ priority.label }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>סטטוס התחלתי</mat-label>
+      <mat-select formControlName="status">
+        @for (status of statuses; track status.value) {
+          <mat-option [value]="status.value">{{ status.label }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+  </form>
+
+  @if (errorMessage()) {
+    <div class="error-message">
+      {{ errorMessage() }}
+    </div>
+  }
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  @if (isLoading()) {
+    <mat-spinner diameter="30"></mat-spinner>
+  } @else {
+    <button mat-button (click)="onCancel()">ביטול</button>
+    <button mat-raised-button color="primary" (click)="onSubmit()" [disabled]="taskForm.invalid">
+      צור משימה
+    </button>
+  }
+</mat-dialog-actions>

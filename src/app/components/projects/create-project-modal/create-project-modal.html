@@ -1,0 +1,39 @@
+<h2 mat-dialog-title>צור פרויקט חדש</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="projectForm">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>שם הפרויקט</mat-label>
+      <input matInput formControlName="name" placeholder="הכנס שם פרויקט" />
+      
+      @if (projectForm.get('name')?.hasError('required') && projectForm.get('name')?.touched) {
+        <mat-error>שם הפרויקט הוא שדה חובה</mat-error>
+      }
+      @if (projectForm.get('name')?.hasError('minlength') && projectForm.get('name')?.touched) {
+        <mat-error>שם הפרויקט חייב להכיל לפחות 2 תווים</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>תיאור (אופציונלי)</mat-label>
+      <textarea matInput formControlName="description" rows="3" placeholder="הכנס תיאור"></textarea>
+    </mat-form-field>
+  </form>
+
+  @if (errorMessage()) {
+    <div class="error-message">
+      {{ errorMessage() }}
+    </div>
+  }
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  @if (isLoading()) {
+    <mat-spinner diameter="30"></mat-spinner>
+  } @else {
+    <button mat-button (click)="onCancel()">ביטול</button>
+    <button mat-raised-button color="primary" (click)="onSubmit()" [disabled]="projectForm.invalid">
+      צור פרויקט
+    </button>
+  }
+</mat-dialog-actions>

@@ -1,0 +1,32 @@
+<h2 mat-dialog-title>צור צוות חדש</h2>
+
+<mat-dialog-content>
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>שם הצוות</mat-label>
+    <input matInput [formControl]="nameControl" placeholder="הכנס שם צוות" />
+    
+    @if (nameControl.hasError('required') && nameControl.touched) {
+      <mat-error>שם הצוות הוא שדה חובה</mat-error>
+    }
+    @if (nameControl.hasError('minlength') && nameControl.touched) {
+      <mat-error>שם הצוות חייב להכיל לפחות 2 תווים</mat-error>
+    }
+  </mat-form-field>
+
+  @if (errorMessage()) {
+    <div class="error-message">
+      {{ errorMessage() }}
+    </div>
+  }
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  @if (isLoading()) {
+    <mat-spinner diameter="30"></mat-spinner>
+  } @else {
+    <button mat-button (click)="onCancel()">ביטול</button>
+    <button mat-raised-button color="primary" (click)="onSubmit()" [disabled]="nameControl.invalid">
+      צור צוות
+    </button>
+  }
+</mat-dialog-actions>

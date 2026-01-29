@@ -1,0 +1,101 @@
+<div class="task-board-container">
+  <div class="header">
+    <h1>לוח משימות</h1>
+    <button mat-raised-button color="primary" (click)="openCreateTaskModal()">
+      + משימה חדשה
+    </button>
+  </div>
+
+  @if (isLoading()) {
+    <div class="loader-container">
+      <mat-spinner></mat-spinner>
+    </div>
+  }
+
+  @if (errorMessage()) {
+    <div class="error-message">
+      {{ errorMessage() }}
+    </div>
+  }
+
+  @if (!isLoading() && !errorMessage()) {
+    <div class="kanban-board">
+      
+      <div class="column">
+        <div class="column-header todo">
+          <h2>📋 To Do</h2>
+          <span class="count">{{ todoTasks().length }}</span>
+        </div>
+        <div class="column-content">
+          @if (todoTasks().length === 0) {
+            <p class="empty-column">אין משימות</p>
+          }
+          @for (task of todoTasks(); track task.id) {
+            <mat-card class="task-card" (click)="onTaskClick(task)">
+              <mat-card-content>
+                <h3>{{ task.title }}</h3>
+                <p class="description">{{ task.description || 'אין תיאור' }}</p>
+                <div class="task-meta">
+                  <span class="priority" [style.background-color]="getPriorityColor(task.priority)">
+                    {{ task.priority }}
+                  </span>
+                </div>
+              </mat-card-content>
+            </mat-card>
+          }
+        </div>
+      </div>
+
+      <div class="column">
+        <div class="column-header in-progress">
+          <h2>🔄 In Progress</h2>
+          <span class="count">{{ inProgressTasks().length }}</span>
+        </div>
+        <div class="column-content">
+          @if (inProgressTasks().length === 0) {
+            <p class="empty-column">אין משימות</p>
+          }
+          @for (task of inProgressTasks(); track task.id) {
+            <mat-card class="task-card" (click)="onTaskClick(task)">
+              <mat-card-content>
+                <h3>{{ task.title }}</h3>
+                <p class="description">{{ task.description || 'אין תיאור' }}</p>
+                <div class="task-meta">
+                  <span class="priority" [style.background-color]="getPriorityColor(task.priority)">
+                    {{ task.priority }}
+                  </span>
+                </div>
+              </mat-card-content>
+            </mat-card>
+          }
+        </div>
+      </div>
+
+      <div class="column">
+        <div class="column-header done">
+          <h2>✅ Done</h2>
+          <span class="count">{{ doneTasks().length }}</span>
+        </div>
+        <div class="column-content">
+          @if (doneTasks().length === 0) {
+            <p class="empty-column">אין משימות</p>
+          }
+          @for (task of doneTasks(); track task.id) {
+            <mat-card class="task-card" (click)="onTaskClick(task)">
+              <mat-card-content>
+                <h3>{{ task.title }}</h3>
+                <p class="description">{{ task.description || 'אין תיאור' }}</p>
+                <div class="task-meta">
+                  <span class="priority" [style.background-color]="getPriorityColor(task.priority)">
+                    {{ task.priority }}
+                  </span>
+                </div>
+              </mat-card-content>
+            </mat-card>
+          }
+        </div>
+      </div>
+
+    </div>
+  }
+</div>

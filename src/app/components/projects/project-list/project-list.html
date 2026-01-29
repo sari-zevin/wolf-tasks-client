@@ -1,0 +1,48 @@
+<div class="project-list-container">
+  <div class="header">
+    <h1>פרויקטים</h1>
+    <button mat-raised-button color="primary" (click)="openCreateProjectModal()">
+      + פרויקט חדש
+    </button>
+  </div>
+
+  @if (isLoading()) {
+    <div class="loader-container">
+      <mat-spinner></mat-spinner>
+    </div>
+  }
+
+  @if (errorMessage()) {
+    <div class="error-message">
+      {{ errorMessage() }}
+    </div>
+  }
+
+  @if (!isLoading() && !errorMessage() && projects().length === 0) {
+    <div class="empty-state">
+      <h2>עדיין אין פרויקטים בצוות זה</h2>
+      <p>צור את הפרויקט הראשון כדי להתחיל!</p>
+      <button mat-raised-button color="primary" (click)="openCreateProjectModal()">
+        צור פרויקט ראשון
+      </button>
+    </div>
+  }
+
+  @if (!isLoading() && !errorMessage() && projects().length > 0) {
+    <div class="projects-grid">
+      @for (project of projects(); track project.id) {
+        <mat-card class="project-card" (click)="onProjectClick(project.id)">
+          <mat-card-header>
+            <mat-card-title>{{ project.name }}</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <p class="description">{{ project.description || 'אין תיאור' }}</p>
+          </mat-card-content>
+          <mat-card-actions>
+            <button mat-button color="primary">פתח משימות →</button>
+          </mat-card-actions>
+        </mat-card>
+      }
+    </div>
+  }
+</div>

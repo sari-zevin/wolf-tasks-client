@@ -1,0 +1,15 @@
+  <mat-toolbar *ngIf="isLoggedIn()" class="navbar">
+    <span class="navbar-logo" routerLink="/teams">
+      🐺 Wolf Tasks
+    </span>
+    
+    <span class="navbar-spacer"></span>
+    
+    <span class="navbar-user">
+      שלום, {{ currentUser()?.name }}
+    </span>
+    
+    <button mat-icon-button (click)="onLogout()" class="navbar-logout">
+      <mat-icon>logout</mat-icon>
+    </button>
+  </mat-toolbar>

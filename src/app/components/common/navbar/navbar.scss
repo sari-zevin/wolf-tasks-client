@@ -1,0 +1,37 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #ffffff !important;
+  border-bottom: 1px solid rgba(16,24,40,0.04);
+  box-shadow: 0 2px 6px rgba(16,24,40,0.04);
+  color: #0f1724;
+  display: flex;
+  align-items: center;
+}
+
+.navbar-logo {
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+  color: #0fb6c5; /* accent title color to match login */
+
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+.navbar-spacer {
+  flex: 1 1 auto;
+}
+
+.navbar-user {
+  margin-right: 16px;
+  font-size: 14px;
+  color: #475569;
+}
+
+.navbar-logout {
+  margin-left: 8px;
+}
